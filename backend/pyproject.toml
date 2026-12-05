@@ -1,0 +1,12 @@
+
+[project]
+name = "personal-finance-dashboard"
+version = "0.1.0"
+description = "Backend for a personal finance dashboard"
+readme = "../README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.165.1",
+    "sqlalchemy>=2.1.10",
+    "uvicorn[standard]>=0.55.0",
+]
