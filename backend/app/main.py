@@ -1,3 +1,11 @@
+from app.core.models.base import Base
+
+# Imported to register the model with SQLAlchemy metadata.
+from app.core.models.investment_transaction import InvestmentTransaction  # noqa: F401
+from app.core.models.transaction import Transaction  # noqa: F401
+from app.core.models.transaction_details import TransactionDetails  # noqa: F401
+from app.core.models.transaction_import import TransactionImport  # noqa: F401
+from app.infrastructure.database import engine
 from fastapi import FastAPI
 
 app = FastAPI(
@@ -5,6 +13,11 @@ app = FastAPI(
     description="API for managing personal finances",
     version="0.1.0",
 )
+
+
+@app.on_event("startup")
+def create_tables():
+    Base.metadata.create_all(bind=engine)
 
 
 @app.get("/")

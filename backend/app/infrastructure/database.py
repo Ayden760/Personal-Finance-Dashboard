@@ -1,7 +1,6 @@
 from collections.abc import Generator
 from pathlib import Path
 
-from app.core.models.base import Base
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
