@@ -4,6 +4,8 @@ from decimal import Decimal
 from app.core.enums.transaction_category import TransactionCategory
 from app.core.enums.transaction_type import TransactionType
 from app.core.models.base import Base
+from app.core.models.investment_transaction import InvestmentTransaction
+from app.core.models.transaction_details import TransactionDetails
 from app.core.models.transaction_import import TransactionImport
 from sqlalchemy import DateTime, Enum, ForeignKey, Numeric, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -11,7 +13,6 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 class Transaction(Base):
     __tablename__ = "transactions"
-
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
 
     import_id: Mapped[int | None] = mapped_column(
@@ -22,9 +23,21 @@ class Transaction(Base):
     import_record: Mapped["TransactionImport | None"] = relationship(
         back_populates="transactions",
     )
+    investment: Mapped["InvestmentTransaction | None"] = relationship(
+        "InvestmentTransaction",
+        back_populates="transaction",
+        uselist=False,
+    )
+    details: Mapped["TransactionDetails | None"] = relationship(
+        "TransactionDetails",
+        back_populates="transaction",
+        uselist=False,
+    )
 
     # General information
-    datetime: Mapped[DateTimeValue] = mapped_column(DateTime, nullable=False)
+    datetime: Mapped[DateTimeValue] = mapped_column(
+        DateTime(timezone=True), nullable=False
+    )
 
     category: Mapped[TransactionCategory] = mapped_column(
         Enum(TransactionCategory), nullable=False
