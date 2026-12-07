@@ -1,4 +1,6 @@
+from app.core.dtos.parsed_investment_transaction import ParsedInvenstmentTransaction
 from app.core.dtos.parsed_transaction import ParsedTransaction
+from app.core.models.investment_transaction import InvestmentTransaction
 from app.core.models.transaction import Transaction
 from app.core.models.transaction_import import TransactionImport
 from sqlalchemy.orm import Session
@@ -13,6 +15,7 @@ class TransactionImportRepository:
         source: str,
         filename: str,
         transactions: list[ParsedTransaction],
+        investment_transactions: list[ParsedInvenstmentTransaction | None],
     ) -> int:
         import_record = TransactionImport(
             source=source,
@@ -23,27 +26,35 @@ class TransactionImportRepository:
             self.db.add(import_record)
             self.db.flush()
 
-            transaction_models = [
-                Transaction(
+            for parsed_transaction, parsed_investment in zip(
+                transactions,
+                investment_transactions,
+            ):
+                transaction = Transaction(
                     import_id=import_record.id,
-                    datetime=item.datetime,
-                    category=item.category,
-                    type=item.type,
-                    name=item.name,
-                    symbol=item.symbol,
-                    amount=item.amount,
-                    fee=item.fee,
-                    tax=item.tax,
-                    currency=item.currency,
-                    description=item.description,
+                    datetime=parsed_transaction.datetime,
+                    category=parsed_transaction.category,
+                    type=parsed_transaction.type,
+                    name=parsed_transaction.name,
+                    symbol=parsed_transaction.symbol,
+                    amount=parsed_transaction.amount,
+                    fee=parsed_transaction.fee,
+                    tax=parsed_transaction.tax,
+                    currency=parsed_transaction.currency,
+                    description=parsed_transaction.description,
                 )
-                for item in transactions
-            ]
+                if parsed_investment is not None:
+                    transaction.investment = InvestmentTransaction(
+                        asset_class=parsed_investment.asset_class,
+                        shares=parsed_investment.shares,
+                        price=parsed_investment.price,
+                    )
 
-            self.db.add_all(transaction_models)
+                self.db.add(transaction)
+
             self.db.commit()
 
-            return len(transaction_models)
+            return len(transactions)
 
         except Exception:
             self.db.rollback()
