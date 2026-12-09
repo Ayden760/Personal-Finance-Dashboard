@@ -1,0 +1,14 @@
+from app.api.user_dependencies import UserServiceDependency
+from app.core.dtos.user_registration import UserRegistration, UserResponse
+from fastapi import APIRouter
+
+router = APIRouter(prefix="/user", tags=["user"])
+
+
+@router.post("/register", response_model=UserResponse, status_code=201)
+def register(
+    service: UserServiceDependency,
+    data: UserRegistration,
+):
+    user = service.register(data)
+    return UserResponse.model_validate(user)
