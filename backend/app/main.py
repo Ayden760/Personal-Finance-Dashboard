@@ -1,4 +1,5 @@
-from app.api.endpoints.imports import router as imports_router
+from app.api.endpoints.imports_api import router as imports_router
+from app.api.endpoints.user_api import router as user_router
 from app.core.models.base import Base
 
 # Imported to register the model with SQLAlchemy metadata.
@@ -27,3 +28,4 @@ def root():
 
 
 app.include_router(imports_router)
+app.include_router(user_router)
