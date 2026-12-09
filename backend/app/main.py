@@ -1,3 +1,4 @@
+from app.api.endpoints.imports import router as imports_router
 from app.core.models.base import Base
 
 # Imported to register the model with SQLAlchemy metadata.
@@ -23,3 +24,6 @@ def create_tables():
 @app.get("/")
 def root():
     return {"message": "Personal Finance Dashboard API"}
+
+
+app.include_router(imports_router)

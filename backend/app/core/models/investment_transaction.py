@@ -21,9 +21,9 @@ class InvestmentTransaction(Base):
         nullable=False,
     )
 
-    transactions: Mapped[list["Transaction"]] = relationship(
+    transaction: Mapped["Transaction"] = relationship(
         "Transaction",
-        back_populates="import_record",
+        back_populates="investment",
     )
 
     asset_class: Mapped[AssetClass | None] = mapped_column(

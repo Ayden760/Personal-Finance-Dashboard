@@ -19,10 +19,9 @@ class TransactionDetails(Base):
         unique=True,
         nullable=False,
     )
-
-    transactions: Mapped[list["Transaction"]] = relationship(
+    transaction: Mapped["Transaction"] = relationship(
         "Transaction",
-        back_populates="import_record",
+        back_populates="details",
     )
 
     account_type: Mapped[str | None] = mapped_column(String(50), nullable=True)
