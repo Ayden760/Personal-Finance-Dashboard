@@ -1,7 +1,8 @@
 import io
 
-from app.api.dependencies import TransactionImportServiceDependency
 from fastapi import APIRouter, File, UploadFile
+
+from backend.app.api.import_dependencies import TransactionImportServiceDependency
 
 router = APIRouter(prefix="/imports", tags=["imports"])
 
