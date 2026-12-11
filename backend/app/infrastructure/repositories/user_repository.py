@@ -1,7 +1,13 @@
+from datetime import UTC, datetime
 from sqlite3 import IntegrityError
 
 from app.core.models.user import User
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
+
+
+class InvalidVerificationTokenError(Exception):
+    pass
 
 
 class UserRepository:
@@ -18,5 +24,39 @@ class UserRepository:
             self.db.rollback()
             raise
 
+        self.db.refresh(user)
+        return user
+
+    def verify_user(self, token_hash: str):
+        user = self.db.scalar(
+            select(User).where(User.email_verification_token_hash == token_hash)
+        )
+
+        if user is None:
+            raise InvalidVerificationTokenError
+
+        now = datetime.now(UTC).replace(tzinfo=None)
+
+        # with this code token cannot be used succesful more than once
+        result = self.db.execute(
+            update(User)
+            .where(
+                User.id == user.id,
+                User.email_verified.is_(False),
+                User.email_verification_token_hash == token_hash,
+                User.email_verification_expires_at > now,
+            )
+            .values(
+                email_verified=True,
+                email_verification_token_hash=None,
+                email_verification_expires_at=None,
+            )
+        )
+
+        if result.rowcount != 1:
+            self.db.rollback()
+            raise InvalidVerificationTokenError
+
+        self.db.commit()
         self.db.refresh(user)
         return user
