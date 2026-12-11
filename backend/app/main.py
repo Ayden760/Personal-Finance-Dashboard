@@ -27,5 +27,15 @@ def root():
     return {"message": "Personal Finance Dashboard API"}
 
 
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=False,
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
+)
+
 app.include_router(imports_router)
 app.include_router(user_router)
