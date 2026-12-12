@@ -6,7 +6,7 @@ from fastapi import APIRouter, File, UploadFile
 router = APIRouter(prefix="/imports", tags=["imports"])
 
 
-@router.post("/trade-republic")
+@router.post("/trade-republic", status_code=201)
 def import_trade_republic(
     service: TransactionImportServiceDependency,
     file: UploadFile = File(...),

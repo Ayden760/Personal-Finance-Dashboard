@@ -15,6 +15,6 @@ def register(
     return UserResponse.model_validate(user)
 
 
-@router.post("/verify", status_code=201)
+@router.post("/verify", status_code=200)
 def verify(service: UserServiceDependency, data: VerifyEmailRequest):
     return service.verify(data.token)
