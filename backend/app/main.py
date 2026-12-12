@@ -1,5 +1,10 @@
 from app.api.endpoints.imports_api import router as imports_router
 from app.api.endpoints.user_api import router as user_router
+from app.core.exceptions.user_exceptions import (
+    EmailNotVerifiedError,
+    InvalidCredentialsError,
+    InvalidVerificationTokenError,
+)
 from app.core.models.base import Base
 
 # Imported to register the model with SQLAlchemy metadata.
@@ -8,13 +13,47 @@ from app.core.models.transaction import Transaction  # noqa: F401
 from app.core.models.transaction_details import TransactionDetails  # noqa: F401
 from app.core.models.transaction_import import TransactionImport  # noqa: F401
 from app.infrastructure.database import engine
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 
 app = FastAPI(
     title="Personal Finance Dashboard",
     description="API for managing personal finances",
     version="0.1.0",
 )
+
+
+@app.exception_handler(InvalidVerificationTokenError)
+async def invalid_verification_token_handler(
+    request: Request,
+    exc: InvalidVerificationTokenError,
+) -> JSONResponse:
+    return JSONResponse(
+        status_code=400,
+        content={"detail": "The verification token is invalid or has expired."},
+    )
+
+
+@app.exception_handler(InvalidCredentialsError)
+async def invalid_credentials_handler(
+    request: Request,
+    exc: InvalidCredentialsError,
+) -> JSONResponse:
+    return JSONResponse(
+        status_code=401,
+        content={"detail": "The username or password is incorrect."},
+    )
+
+
+@app.exception_handler(EmailNotVerifiedError)
+async def email_not_verified_handler(
+    request: Request,
+    exc: EmailNotVerifiedError,
+) -> JSONResponse:
+    return JSONResponse(
+        status_code=403,
+        content={"detail": "Please verify your email address before signing in."},
+    )
 
 
 @app.on_event("startup")
