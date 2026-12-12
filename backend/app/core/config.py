@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     smtp_host: str = "mail.gmx.de"
     smtp_port: int = 587
     frontend_base_url: str = "http://localhost:5173"
+    jwt_secret_key: str
+    access_token_expire_minutes: int = 30
 
     model_config = SettingsConfigDict(
         env_file=".env",

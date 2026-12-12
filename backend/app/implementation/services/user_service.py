@@ -4,7 +4,12 @@ from secrets import token_urlsafe
 from urllib.parse import urlencode
 
 from app.core.dtos.user_registration import UserRegistration
+from app.core.exceptions.user_exceptions import (
+    EmailNotVerifiedError,
+    InvalidCredentialsError,
+)
 from app.core.models.user import User
+from app.core.security import create_access_token
 from pwdlib import PasswordHash
 
 password_hash = PasswordHash.recommended()
@@ -43,6 +48,17 @@ class UserService:
         )
         return created_user
 
-    def verify(self, confirmation_token: str):
+    def verify(self, confirmation_token: str) -> User:
         token_hash = sha256(confirmation_token.encode()).hexdigest()
         return self.repository.verify_user(token_hash)
+
+    def sign_in(self, username, password) -> str:
+        user = self.repository.get_by_username(username)
+
+        if user is None or not password_hash.verify(password, user.hashed_password):
+            raise InvalidCredentialsError()
+
+        if not user.email_verified:
+            raise EmailNotVerifiedError()
+
+        return create_access_token({"sub": str(user.id)})
