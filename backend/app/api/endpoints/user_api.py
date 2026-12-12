@@ -1,5 +1,6 @@
 from app.api.user_dependencies import UserServiceDependency
 from app.core.dtos.user_registration import UserRegistration, UserResponse
+from app.core.dtos.verify_email_request import VerifyEmailRequest
 from fastapi import APIRouter
 
 router = APIRouter(prefix="/user", tags=["user"])
@@ -12,3 +13,8 @@ def register(
 ):
     user = service.register(data)
     return UserResponse.model_validate(user)
+
+
+@router.post("/verify", status_code=200)
+def verify(service: UserServiceDependency, data: VerifyEmailRequest):
+    return service.verify(data.token)
