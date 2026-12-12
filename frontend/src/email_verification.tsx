@@ -31,9 +31,8 @@ export default function VerifyEmail() {
         body: JSON.stringify({ token }),
       });
 
-      const result = await response.json().catch(() => null);
-
       if (!response.ok) {
+        const result = await response.json().catch(() => null);
         throw new Error(
           result?.detail ?? "The link is invalid or has expired.",
         );
