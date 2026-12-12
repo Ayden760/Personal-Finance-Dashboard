@@ -1,13 +1,15 @@
 from datetime import UTC, datetime
 from sqlite3 import IntegrityError
 
+from app.core.exceptions.user_exceptions import (
+    InvalidVerificationTokenError,
+)
 from app.core.models.user import User
+from pwdlib import PasswordHash
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
-
-class InvalidVerificationTokenError(Exception):
-    pass
+password_hash = PasswordHash.recommended()
 
 
 class UserRepository:
@@ -60,3 +62,6 @@ class UserRepository:
         self.db.commit()
         self.db.refresh(user)
         return user
+
+    def get_by_username(self, username: str) -> User | None:
+        return self.db.scalar(select(User).where(User.username == username))
