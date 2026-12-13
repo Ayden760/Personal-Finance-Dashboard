@@ -63,4 +63,4 @@ class UserService:
         if not user.email_verified:
             raise EmailNotVerifiedError()
 
-        return create_access_token({"sub": str(user.id)})
+        return create_access_token(str(user.id))
