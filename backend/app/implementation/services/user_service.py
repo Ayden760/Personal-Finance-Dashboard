@@ -19,8 +19,10 @@ from app.utils.password import hash_password, verify_password
 class UserService:
     def __init__(self, repository, email_sender, frontend_base_url):
         self.repository = repository
-        self.email_sender = email_sender
-        self.frontend_base_url = frontend_base_url
+        self.email_sender = email_sender  # only used by register
+        self.frontend_base_url = (
+            frontend_base_url  # this to if service gets bigger make userregisterservice
+        )
 
     def register(self, data: UserRegistration) -> User:
         raw_token, token_hash = create_verification_token()
