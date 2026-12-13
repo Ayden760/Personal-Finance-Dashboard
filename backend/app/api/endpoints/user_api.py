@@ -17,8 +17,8 @@ def register(
 
 
 @router.post("/verify", status_code=200)
-def verify(service: UserServiceDependency, data: VerifyEmailRequest):
-    return service.verify(data.token)
+def verify(service: UserServiceDependency, data: VerifyEmailRequest) -> None:
+    service.verify(data.token)
 
 
 @router.post("/sign-in", response_model=UserSignInResponse, status_code=200)
