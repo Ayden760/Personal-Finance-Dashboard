@@ -34,10 +34,6 @@ class TransactionDetails(Base):
 
     fx_rate: Mapped[Decimal | None] = mapped_column(Numeric(18, 8), nullable=True)
 
-    external_transaction_id: Mapped[str | None] = mapped_column(
-        String(150), nullable=True
-    )
-
     counterparty_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
 
     counterparty_iban: Mapped[str | None] = mapped_column(String(50), nullable=True)
