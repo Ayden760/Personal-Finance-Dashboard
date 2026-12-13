@@ -1,5 +1,6 @@
 from app.api.endpoints.imports_api import router as imports_router
 from app.api.endpoints.user_api import router as user_router
+from app.core.exceptions.import_exceptions import ImportValidationError
 from app.core.exceptions.user_exceptions import (
     EmailNotVerifiedError,
     InvalidCredentialsError,
@@ -53,6 +54,21 @@ async def email_not_verified_handler(
     return JSONResponse(
         status_code=403,
         content={"detail": "Please verify your email address before signing in."},
+    )
+
+
+@app.exception_handler(ImportValidationError)
+async def import_validation_error_handler(
+    request: Request,
+    exc: ImportValidationError,
+) -> JSONResponse:
+    return JSONResponse(
+        status_code=422,
+        content={
+            "detail": exc.message,
+            "field": exc.field,
+            "row_number": exc.row_number,
+        },
     )
 
 
