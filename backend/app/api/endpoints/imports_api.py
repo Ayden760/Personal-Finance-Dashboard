@@ -12,6 +12,7 @@ router = APIRouter(prefix="/imports", tags=["imports"])
 def import_trade_republic(
     service: TransactionImportServiceDependency,
     file: Annotated[UploadFile, File()],
+    access_token: str,
 ) -> TransactionImportResponse:
     text_file = io.TextIOWrapper(
         file.file,
@@ -22,6 +23,7 @@ def import_trade_republic(
     count = service.import_trade_republic_csv(
         text_file,
         file.filename or "upload.csv",
+        access_token,
     )
     return TransactionImportResponse(
         imported_count=count,

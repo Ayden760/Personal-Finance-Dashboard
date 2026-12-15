@@ -20,6 +20,12 @@ class Transaction(Base):
         nullable=True,
     )
 
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True,
+    )
+
     import_record: Mapped["TransactionImport | None"] = relationship(
         back_populates="transactions",
     )
@@ -34,7 +40,6 @@ class Transaction(Base):
         uselist=False,
     )
 
-    # General information
     datetime: Mapped[DateTimeValue] = mapped_column(
         DateTime(timezone=True), nullable=False
     )
@@ -48,7 +53,6 @@ class Transaction(Base):
     name: Mapped[str | None] = mapped_column(String(200), nullable=True)
     symbol: Mapped[str | None] = mapped_column(String(50), nullable=True)
 
-    # Financial information
     amount: Mapped[Decimal] = mapped_column(Numeric(18, 2), nullable=False)
 
     fee: Mapped[Decimal | None] = mapped_column(Numeric(18, 2), nullable=True)
@@ -57,5 +61,8 @@ class Transaction(Base):
 
     currency: Mapped[str] = mapped_column(String(3), nullable=False)
 
-    # Description
     description: Mapped[str | None] = mapped_column(String(500), nullable=True)
+
+    external_transaction_id: Mapped[str | None] = mapped_column(
+        String(150), nullable=False
+    )

@@ -1,6 +1,7 @@
 from app.api.endpoints.imports_api import router as imports_router
 from app.api.endpoints.user_api import router as user_router
 from app.core.exceptions.import_exceptions import ImportValidationError
+from app.core.exceptions.token_exceptions import InvalidAccessTokenError
 from app.core.exceptions.user_exceptions import (
     EmailNotVerifiedError,
     InvalidCredentialsError,
@@ -45,6 +46,14 @@ async def invalid_credentials_handler(
         status_code=401,
         content={"detail": "The username or password is incorrect."},
     )
+
+
+@app.exception_handler(InvalidAccessTokenError)
+async def invalid_access_token_handler(
+    request: Request,
+    exc: InvalidAccessTokenError,
+) -> JSONResponse:
+    return JSONResponse(status_code=401, message="Invalid or expired access token.")
 
 
 @app.exception_handler(EmailNotVerifiedError)

@@ -2,6 +2,7 @@ from app.core.models.investment_transaction import InvestmentTransaction
 from app.core.models.transaction import Transaction
 from app.core.models.transaction_details import TransactionDetails
 from app.core.models.transaction_import import TransactionImport
+from app.core.security.access_token import decode_access_token
 
 
 class TransactionImportService:
@@ -9,8 +10,9 @@ class TransactionImportService:
         self.importer = importer
         self.repository = repository
 
-    def import_trade_republic_csv(self, file, filename: str) -> int:
+    def import_trade_republic_csv(self, file, filename: str, access_token: str) -> int:
 
+        token_user_id = decode_access_token(access_token)
         parsed_transactions = self.importer.parse(file)
         import_record = TransactionImport(
             source="TradeRepublic",
@@ -21,6 +23,7 @@ class TransactionImportService:
 
         for parsed_transaction in parsed_transactions:
             transaction = Transaction(
+                user_id=token_user_id,
                 datetime=parsed_transaction.datetime,
                 category=parsed_transaction.category,
                 type=parsed_transaction.type,
