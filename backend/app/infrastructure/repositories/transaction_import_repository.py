@@ -20,6 +20,7 @@ class TransactionImportRepository:
 
             for transaction in transactions:
                 external_id = transaction.external_transaction_id
+                user_id = transaction.user_id
                 existing = None
 
                 if external_id:
@@ -37,6 +38,7 @@ class TransactionImportRepository:
                                     TransactionImport.source == import_record.source
                                 ),
                             ),
+                            Transaction.user_id == user_id,
                         ),
                     )
 
