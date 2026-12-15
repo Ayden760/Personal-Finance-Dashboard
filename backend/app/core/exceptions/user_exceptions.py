@@ -8,3 +8,7 @@ class InvalidCredentialsError(Exception):
 
 class EmailNotVerifiedError(Exception):
     pass
+
+
+class UserAlreadyExistsError(Exception):
+    pass

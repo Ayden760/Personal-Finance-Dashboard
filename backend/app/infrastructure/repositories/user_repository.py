@@ -1,8 +1,9 @@
 from datetime import UTC, datetime
-from sqlite3 import IntegrityError
 
+from app.core.exceptions.user_exceptions import UserAlreadyExistsError
 from app.core.models.user import User
 from sqlalchemy import select, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 
@@ -16,9 +17,9 @@ class UserRepository:
 
         try:
             self.db.commit()
-        except IntegrityError:
+        except IntegrityError as exc:
             self.db.rollback()
-            raise
+            raise UserAlreadyExistsError() from exc
 
         self.db.refresh(user)
         return user

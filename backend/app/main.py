@@ -5,6 +5,7 @@ from app.core.exceptions.user_exceptions import (
     EmailNotVerifiedError,
     InvalidCredentialsError,
     InvalidVerificationTokenError,
+    UserAlreadyExistsError,
 )
 from app.core.models.base import Base
 
@@ -69,6 +70,17 @@ async def import_validation_error_handler(
             "field": exc.field,
             "row_number": exc.row_number,
         },
+    )
+
+
+@app.exception_handler(UserAlreadyExistsError)
+async def user_already_exists_handler(
+    request: Request,
+    exc: UserAlreadyExistsError,
+) -> JSONResponse:
+    return JSONResponse(
+        status_code=409,
+        content={"detail": "A user with this username or email already exists."},
     )
 
 
