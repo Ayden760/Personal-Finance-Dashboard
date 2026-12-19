@@ -1,5 +1,9 @@
+import unittest
+from pathlib import Path
+
 from app.api.endpoints.imports_api import router as imports_router
 from app.api.endpoints.user_api import router as user_router
+from app.core.config import settings
 from app.core.exceptions.import_exceptions import ImportValidationError
 from app.core.exceptions.token_exceptions import InvalidAccessTokenError
 from app.core.exceptions.user_exceptions import (
@@ -94,8 +98,22 @@ async def user_already_exists_handler(
 
 
 @app.on_event("startup")
-def create_tables():
+def initialize_application() -> None:
     Base.metadata.create_all(bind=engine)
+
+    if not settings.run_unittests_on_startup:
+        return
+
+    backend_directory = Path(__file__).resolve().parent.parent
+    tests_directory = backend_directory / "tests"
+    suite = unittest.defaultTestLoader.discover(
+        start_dir=str(tests_directory),
+        top_level_dir=str(backend_directory),
+    )
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+
+    if not result.wasSuccessful():
+        raise RuntimeError("Unit tests failed during application startup")
 
 
 @app.get("/")

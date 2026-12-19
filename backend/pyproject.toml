@@ -6,6 +6,7 @@ description = "Backend for a personal finance dashboard"
 readme = "../README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "coverage>=7.18.0",
     "email-validator>=2.4.0",
     "fastapi>=0.165.1",
     "pwdlib[argon2]>=0.4.2",
