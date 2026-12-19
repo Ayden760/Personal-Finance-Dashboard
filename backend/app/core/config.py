@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     frontend_base_url: str = "http://localhost:5173"
     jwt_secret_key: str
     access_token_expire_minutes: int = 30
+    run_unittests_on_startup: bool = True
 
     model_config = SettingsConfigDict(
         env_file=".env",
