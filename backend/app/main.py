@@ -86,6 +86,14 @@ async def import_validation_error_handler(
     )
 
 
+@app.exception_handler(ValueError)
+async def value_error_handler(request: Request, exc: ValueError) -> JSONResponse:
+    return JSONResponse(
+        status_code=422,
+        content={"detail": str(exc)},
+    )
+
+
 @app.exception_handler(UserAlreadyExistsError)
 async def user_already_exists_handler(
     request: Request,
