@@ -3,7 +3,7 @@ import decimal
 import unittest
 from unittest.mock import patch
 
-from app.core.dtos.parsed_transaction import ParsedTransaction
+from app.core.dtos.parsed_transaction_dto import ParsedTransactionDto
 from app.core.enums.transaction_category import TransactionCategory
 from app.core.enums.transaction_type import TransactionType
 from app.core.models.base import Base
@@ -20,10 +20,10 @@ from sqlalchemy.orm import Session
 
 
 class StaticImporter:
-    def __init__(self, parsed_transactions: list[ParsedTransaction]) -> None:
+    def __init__(self, parsed_transactions: list[ParsedTransactionDto]) -> None:
         self.parsed_transactions = parsed_transactions
 
-    def parse(self, _file: object) -> list[ParsedTransaction]:
+    def parse(self, _file: object) -> list[ParsedTransactionDto]:
         return self.parsed_transactions
 
 
@@ -45,8 +45,8 @@ class TransactionImportDeduplicationTests(unittest.TestCase):
         self.addCleanup(self.session.close)
 
     @staticmethod
-    def parsed_transaction(external_id: str) -> ParsedTransaction:
-        return ParsedTransaction(
+    def parsed_transaction(external_id: str) -> ParsedTransactionDto:
+        return ParsedTransactionDto(
             datetime=datetime.datetime(2026, 1, 1),
             category=TransactionCategory.CASH,
             type=TransactionType.TRANSFER_INBOUND,
@@ -55,7 +55,9 @@ class TransactionImportDeduplicationTests(unittest.TestCase):
             external_transaction_id=external_id,
         )
 
-    def import_transactions(self, parsed_transactions: list[ParsedTransaction]) -> int:
+    def import_transactions(
+        self, parsed_transactions: list[ParsedTransactionDto]
+    ) -> int:
         service = TransactionImportService(
             StaticImporter(parsed_transactions),
             TransactionImportRepository(self.session),

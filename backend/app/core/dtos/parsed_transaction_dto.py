@@ -8,7 +8,7 @@ from app.core.enums.transaction_type import TransactionType
 
 
 @dataclass
-class ParsedTransaction:
+class ParsedTransactionDto:
     datetime: datetime
     category: TransactionCategory
     type: TransactionType

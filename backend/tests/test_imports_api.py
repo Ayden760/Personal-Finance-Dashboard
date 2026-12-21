@@ -2,7 +2,7 @@ import io
 import unittest
 
 from app.api.endpoints.imports_api import import_trade_republic
-from app.core.dtos.transaction_import_response import TransactionImportResponse
+from app.core.dtos.transaction_import_response_dto import TransactionImportResponseDto
 from fastapi import UploadFile
 
 
@@ -23,7 +23,7 @@ class TradeRepublicImportApiTests(unittest.TestCase):
             "test-token",
         )
 
-        self.assertIsInstance(response, TransactionImportResponse)
+        self.assertIsInstance(response, TransactionImportResponseDto)
         self.assertEqual(response.imported_count, 3)
         self.assertEqual(response.message, "Transactions imported successfully.")
 

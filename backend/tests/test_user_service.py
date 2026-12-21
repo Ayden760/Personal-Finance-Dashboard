@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from app.core.dtos.user_registration import UserRegistration
+from app.core.dtos.user_registration_dto import UserRegistrationDto
 from app.core.exceptions.user_exceptions import (
     EmailNotVerifiedError,
     InvalidCredentialsError,
@@ -50,7 +50,7 @@ class UserServiceTests(unittest.TestCase):
         )
 
     def test_register_creates_user_and_sends_verification_link(self) -> None:
-        data = UserRegistration(
+        data = UserRegistrationDto(
             username="alice",
             email="alice@example.com",
             password="secret123",

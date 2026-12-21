@@ -1,7 +1,7 @@
 from datetime import UTC, datetime, timedelta
 from urllib.parse import urlencode
 
-from app.core.dtos.user_registration import UserRegistration
+from app.core.dtos.user_registration_dto import UserRegistrationDto
 from app.core.exceptions.user_exceptions import (
     EmailNotVerifiedError,
     InvalidCredentialsError,
@@ -24,7 +24,7 @@ class UserService:
             frontend_base_url  # this to if service gets bigger make userregisterservice
         )
 
-    def register(self, data: UserRegistration) -> User:
+    def register(self, data: UserRegistrationDto) -> User:
         raw_token, token_hash = create_verification_token()
 
         user = User(

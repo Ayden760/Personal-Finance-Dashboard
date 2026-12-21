@@ -1,13 +1,13 @@
 from pydantic import BaseModel, EmailStr, SecretStr
 
 
-class UserRegistration(BaseModel):
+class UserRegistrationDto(BaseModel):
     username: str
     email: EmailStr
     password: SecretStr
 
 
-class UserResponse(BaseModel):
+class UserResponseDto(BaseModel):
     username: str
     email: EmailStr
 

@@ -3,7 +3,7 @@ from datetime import datetime
 from decimal import Decimal
 from typing import TextIO
 
-from app.core.dtos.parsed_transaction import ParsedTransaction
+from app.core.dtos.parsed_transaction_dto import ParsedTransactionDto
 from app.core.enums.asset_class import AssetClass
 from app.core.enums.transaction_category import TransactionCategory
 from app.core.enums.transaction_type import TransactionType
@@ -23,7 +23,7 @@ class TradeRepublicImporter(BaseImporter):
             )
         return value
 
-    def parse(self, file: TextIO) -> list[ParsedTransaction]:
+    def parse(self, file: TextIO) -> list[ParsedTransactionDto]:
         reader = csv.DictReader(file)
         transactions = []
         for row in reader:
@@ -31,7 +31,7 @@ class TradeRepublicImporter(BaseImporter):
 
         return transactions
 
-    def parse_row(self, row: dict[str, str]) -> ParsedTransaction:
+    def parse_row(self, row: dict[str, str]) -> ParsedTransactionDto:
         raw_asset_class = row.get("asset_class")
 
         datetime_value = self.required_value(row, "datetime")
@@ -79,7 +79,7 @@ class TradeRepublicImporter(BaseImporter):
                 f"CSV field 'asset_class' has an unsupported value: {raw_asset_class!r}"
             ) from exc
 
-        return ParsedTransaction(
+        return ParsedTransactionDto(
             datetime=transaction_datetime,
             category=category,
             type=transaction_type,

@@ -2,7 +2,7 @@ import io
 from typing import Annotated
 
 from app.api.import_dependencies import TransactionImportServiceDependency
-from app.core.dtos.transaction_import_response import TransactionImportResponse
+from app.core.dtos.transaction_import_response_dto import TransactionImportResponseDto
 from fastapi import APIRouter, File, UploadFile
 
 router = APIRouter(prefix="/imports", tags=["imports"])
@@ -13,7 +13,7 @@ def import_trade_republic(
     service: TransactionImportServiceDependency,
     file: Annotated[UploadFile, File()],
     access_token: str,
-) -> TransactionImportResponse:
+) -> TransactionImportResponseDto:
     text_file = io.TextIOWrapper(
         file.file,
         encoding="utf-8-sig",
@@ -25,7 +25,7 @@ def import_trade_republic(
         file.filename or "upload.csv",
         access_token,
     )
-    return TransactionImportResponse(
+    return TransactionImportResponseDto(
         imported_count=count,
         message=(
             "No transactions were imported because they already exist."

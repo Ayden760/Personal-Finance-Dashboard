@@ -1,5 +1,5 @@
 from pydantic import BaseModel
 
 
-class VerifyEmailRequest(BaseModel):
+class VerifyEmailRequestDto(BaseModel):
     token: str
