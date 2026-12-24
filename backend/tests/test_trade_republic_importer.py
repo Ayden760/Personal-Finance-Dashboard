@@ -19,7 +19,7 @@ class TradeRepublicImporterTests(unittest.TestCase):
             "datetime,category,type,amount,currency,transaction_id,name,symbol,fee,tax,"
             "description,asset_class,shares,price,account_type,original_amount,"
             "original_currency,fx_rate,counterparty_name,counterparty_iban,payment_reference,mcc_code\n"
-            '2026-01-15T10:30:00,cash,BUY,"1234,56",EUR,trade-1,Test Stock,ABC,1.23,0.50,'
+            "2026-01-15T10:30:00,cash,BUY,1234.56,EUR,trade-1,Test Stock,ABC,1.23,0.50,"
             "Stock purchase,stock,2,5,EUR,100,EUR,1,Example Bank,DE123,payment,1234\n"
         )
 

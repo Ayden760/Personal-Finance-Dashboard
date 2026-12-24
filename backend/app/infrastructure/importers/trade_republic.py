@@ -62,7 +62,7 @@ class TradeRepublicImporter(BaseImporter):
             ) from exc
 
         try:
-            amount = Decimal(amount_value.replace(".", "").replace(",", "."))
+            amount = Decimal(amount_value)
         except Exception as exc:
             raise ValueError(
                 f"Required CSV field 'amount' has an invalid value: {amount_value!r}"
